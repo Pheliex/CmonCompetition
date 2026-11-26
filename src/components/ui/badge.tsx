@@ -7,6 +7,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        solid: "bg-lime text-ink",
         neutral: "bg-canvas text-ink/70",
         lime: "border border-lime/40 bg-lime/20 text-ink",
         outline: "border border-line text-ink/70",

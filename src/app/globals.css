@@ -17,6 +17,14 @@
   --radius-card: 0.75rem;
 }
 
+/* Pola grid halus untuk kartu kompetisi — dekoratif, bukan gradient warna. */
+@utility grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

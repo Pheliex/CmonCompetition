@@ -1,37 +1,99 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { siteConfig } from "@/config/site";
+
+const platformLinks = [
+  { label: "Jelajahi kompetisi", href: "/competitions" },
+  { label: "Masuk", href: "/login" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-white">
-      <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="overflow-hidden border-t border-white/10 bg-ink text-white">
+      <div className="relative border-b border-white/10 py-8">
+        <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-30" />
+        <div className="relative flex w-max animate-marquee-slow items-center gap-8 whitespace-nowrap font-display text-6xl font-extrabold tracking-tighter text-white/[0.045] sm:text-8xl">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <span key={index} aria-hidden={index > 0}>
+              CMON COMPETITION! <span className="text-lime/20">•</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-sm font-extrabold text-ink">
-            {siteConfig.name}
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-lime font-display text-sm font-extrabold text-ink">
+              C!
+            </span>
+            <span className="font-display text-base font-extrabold tracking-tight">
+              {siteConfig.name}
+            </span>
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/50">
+            {siteConfig.description} Temukan arena yang cocok, siapkan tim, dan
+            bertanding.
           </p>
-          <p className="mt-1 max-w-md text-xs leading-relaxed text-ink/50">
-            {siteConfig.description}
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+            Fase 1 · Katalog publik
           </p>
         </div>
-        <nav aria-label="Navigasi kategori" className="flex flex-wrap gap-x-5 gap-y-2">
-          {siteConfig.nav
-            .filter((item) => item.href.startsWith("/categories/"))
-            .map((item) => (
+
+        <div>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-white/35">
+            Kategori
+          </p>
+          <nav aria-label="Navigasi kategori" className="mt-4 flex flex-col gap-2.5">
+            {siteConfig.nav
+              .filter((item) => item.href.startsWith("/categories/"))
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group inline-flex w-fit items-center gap-1.5 text-sm text-white/55 transition-colors hover:text-white"
+                >
+                  {item.label}
+                  <ArrowRightIcon className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              ))}
+          </nav>
+        </div>
+
+        <div>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-white/35">
+            Platform
+          </p>
+          <nav aria-label="Navigasi platform" className="mt-4 flex flex-col gap-2.5">
+            {platformLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs font-medium text-ink/60 transition-colors hover:text-ink"
+                className="group inline-flex w-fit items-center gap-1.5 text-sm text-white/55 transition-colors hover:text-white"
               >
                 {item.label}
+                <ArrowRightIcon className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
               </Link>
             ))}
-        </nav>
+          </nav>
+        </div>
       </Container>
-      <Container className="border-t border-line py-4">
-        <p className="text-xs text-ink/40">
+
+      <Container className="flex flex-col gap-3 border-t border-white/10 py-5 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <p>
           © {siteConfig.copyrightYear} {siteConfig.name}
         </p>
+        <div className="flex items-center gap-4">
+          <span>Dibangun untuk komunitas kompetisi Indonesia.</span>
+          <a
+            href="#top"
+            className="font-semibold text-white/55 transition-colors hover:text-lime"
+          >
+            Kembali ke atas
+          </a>
+        </div>
       </Container>
     </footer>
   );

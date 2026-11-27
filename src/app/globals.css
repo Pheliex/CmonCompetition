@@ -3,18 +3,92 @@
 /* Design token — konfigurasi native Tailwind CSS v4, tanpa tailwind.config.ts */
 @theme {
   --color-ink: #0b0f14;
+  --color-ink-soft: #121923;
   --color-surface: #ffffff;
-  --color-canvas: #f6f7f8;
+  --color-canvas: #f5f6f7;
   --color-line: #e5e7eb;
   --color-lime: #d8ff3e;
+  --color-lime-soft: #eaff9a;
+  --color-mint: #9ff5d6;
+  --color-amber: #ffcf7a;
+  --color-ice: #a9e7ff;
   --color-success: #16a34a;
   --color-warning: #f59e0b;
   --color-danger: #dc2626;
 
   --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 0.75rem;
+  --radius-card: 1rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 24s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-gradient-pan: gradient-pan 10s ease infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(22 163 74 / 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 6px rgb(22 163 74 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(22 163 74 / 0);
+    }
+  }
+
+  @keyframes gradient-pan {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
 }
 
 /* Pola grid halus untuk kartu kompetisi — dekoratif, bukan gradient warna. */
@@ -23,6 +97,57 @@
     linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+@utility bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(11 15 20 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 15 20 / 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@utility arena-glow {
+  background:
+    radial-gradient(circle at 28% 18%, rgb(216 255 62 / 0.18), transparent 42%),
+    radial-gradient(circle at 82% 62%, rgb(159 245 214 / 0.1), transparent 38%);
+}
+
+@utility text-stroke {
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+  color: transparent;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+@utility skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgb(11 15 20 / 0.055) 25%,
+    rgb(11 15 20 / 0.12) 37%,
+    rgb(11 15 20 / 0.055) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
 }
 
 @layer base {
@@ -40,6 +165,63 @@
     background-color: var(--color-lime);
     color: var(--color-ink);
   }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-canvas);
+    border-radius: 999px;
+    background: rgb(11 15 20 / 0.22);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(11 15 20 / 0.35);
+  }
+}
+
+/* View Transitions — morph artwork kartu ke hero detail. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation-duration: 420ms;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,5 +232,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

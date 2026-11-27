@@ -393,6 +393,35 @@ export function getTotalQuota() {
   );
 }
 
+export function getOpenCompetitions(referenceDate = CATALOG_REFERENCE_DATE) {
+  return competitions.filter(
+    (competition) => getPhase(competition, referenceDate) === "open",
+  );
+}
+
+export function getUpcomingDeadlines(
+  limit = 5,
+  referenceDate = CATALOG_REFERENCE_DATE,
+) {
+  return [...competitions]
+    .filter((competition) => {
+      const phase = getPhase(competition, referenceDate);
+      return phase === "open" || phase === "upcoming";
+    })
+    .sort(
+      (a, b) => Date.parse(a.registrationEnd) - Date.parse(b.registrationEnd),
+    )
+    .slice(0, limit);
+}
+
+export function getNextDeadline(referenceDate = CATALOG_REFERENCE_DATE) {
+  return getUpcomingDeadlines(1, referenceDate)[0];
+}
+
+export function getOpenCount(referenceDate = CATALOG_REFERENCE_DATE) {
+  return getOpenCompetitions(referenceDate).length;
+}
+
 export function filterCompetitions({
   q = "",
   category = "all",

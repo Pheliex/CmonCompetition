@@ -21,18 +21,20 @@ const notFoundDocument = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>Kompetisi tidak ditemukan | Cmon Competition!</title>
 <style>
-  *{box-sizing:border-box}body{margin:0;background:#f6f7f8;color:#0b0f14;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-  main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
-  .panel{max-width:480px}.code{display:inline-block;background:#d8ff3e;color:#0b0f14;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em}
-  h1{font-size:28px;line-height:1.2;margin:20px 0 8px}p{color:#0b0f14a6;font-size:14px;line-height:1.6}
-  a{display:inline-block;margin-top:24px;background:#0b0f14;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600}
+  *{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  main{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden}
+  main:before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px}
+  .panel{position:relative;max-width:480px}.code{display:inline-block;background:#d8ff3e;color:#0b0f14;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:30px;line-height:1.15;margin:22px 0 10px;letter-spacing:-.02em}p{color:rgba(255,255,255,.55);font-size:14px;line-height:1.65}
+  a{display:inline-block;margin-top:26px;background:#d8ff3e;color:#0b0f14;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:800}
+  a:hover{background:#eaff9a}
 </style>
 </head>
 <body>
 <main><div class="panel">
-<span class="code">404</span>
+<span class="code">404 · Tidak ditemukan</span>
 <h1>Kompetisi tidak ditemukan</h1>
-<p>Tautan mungkin salah atau kompetisi sudah tidak tersedia.</p>
+<p>Tautan mungkin salah atau kompetisi sudah tidak tersedia. Kembali ke katalog untuk menemukan arena lain.</p>
 <a href="/competitions">Kembali ke katalog</a>
 </div></main>
 </body>

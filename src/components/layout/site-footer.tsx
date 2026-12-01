@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -5,6 +6,7 @@ import { siteConfig } from "@/config/site";
 
 const platformLinks = [
   { label: "Jelajahi kompetisi", href: "/competitions" },
+  { label: "Tentang & tim", href: "/tentang" },
   { label: "Masuk", href: "/login" },
 ];
 
@@ -40,6 +42,27 @@ export function SiteFooter() {
             <span className="h-1.5 w-1.5 rounded-full bg-lime" />
             Fase 1 · Katalog publik
           </p>
+          <Link
+            href="/tentang"
+            className="mt-6 flex w-fit items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 pr-4 transition-colors hover:border-white/20"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white p-1">
+              <Image
+                src={siteConfig.school.logo}
+                alt={`Logo ${siteConfig.school.name}`}
+                width={32}
+                height={39}
+                className="h-auto w-8"
+              />
+            </span>
+            <span className="text-xs leading-snug text-white/55">
+              Proyek siswa XI C
+              <br />
+              <span className="font-semibold text-white/80">
+                {siteConfig.school.name}
+              </span>
+            </span>
+          </Link>
         </div>
 
         <div>

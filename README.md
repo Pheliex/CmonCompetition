@@ -3,6 +3,18 @@
 Platform terpusat untuk menemukan, mempublikasikan, dan mendaftar perlombaan
 (Game, Developer, Fisik) untuk Participant, Organizer, dan Admin.
 
+Situs: https://cmon-competition.vercel.app
+
+Proyek kelompok siswa XI C **SMK Telekomunikasi Tunas Harapan**
+(Yayasan Tunas Harapan Semarang):
+
+1. Felix Sutikno (XI C)
+2. Roiyan Felix (XI C)
+3. Abraham (XI C)
+4. M. Rizal (XI C)
+
+Halaman `/tentang` berisi tujuan proyek, tim pengembang, dan identitas sekolah.
+
 ## Status: Fase 0 — Fondasi
 
 - Next.js 16 (App Router), TypeScript, Tailwind CSS v4 (konfigurasi native `@theme`, tanpa `tailwind.config.ts`)

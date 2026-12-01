@@ -138,7 +138,7 @@ export default function AboutPage() {
                 src={school.logo}
                 alt={`Logo ${school.name}`}
                 width={120}
-                height={147}
+                height={139}
                 className="h-auto w-24 shrink-0 sm:w-28"
               />
               <div>

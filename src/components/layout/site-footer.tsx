@@ -51,7 +51,7 @@ export function SiteFooter() {
                 src={siteConfig.school.logo}
                 alt={`Logo ${siteConfig.school.name}`}
                 width={32}
-                height={39}
+                height={37}
                 className="h-auto w-8"
               />
             </span>
